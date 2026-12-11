@@ -35,33 +35,41 @@ def leer_opcion():
         print("Error: Debe ingresar un número entero válido para elegir una opción.")
     else:
         return opcion
+    
+#for items key value
+
+debug = "electrica"
+for i in herramientas:
+    if i == debug:
+        print("hola")
 
 def unidades_categoria(herramientas, bodega, categoria):
-    print("asd")
+    for i in herramientas:
+        if i == categoria:
+            print("hola")
 
+# while True:
+#     mostrar_menu()
+#     opcion = leer_opcion()
+#     try:
+#         if opcion == 1:
+#             categoria = input("Ingrese la categoría: ")
+#             unidades_categoria(herramientas,bodega,categoria)
+#         elif opcion == 2:
+#             print("2")
+#         elif opcion == 3:
+#             print("3")
+#         elif opcion == 4:
+#             print("4")
+#         elif opcion == 5:
+#             print("5")
+#         elif opcion == 6:
+#             print("Programa finalizado.")
+#             break
+#         else:
+#             print("Debe seleccionar una opción válida")
 
-while True:
-    mostrar_menu()
-    opcion = leer_opcion()
-    try:
-        if opcion == 1:
-            print("Ingrese la categoría")
-
-        elif opcion == 2:
-            print("2")
-        elif opcion == 3:
-            print("3")
-        elif opcion == 4:
-            print("4")
-        elif opcion == 5:
-            print("5")
-        elif opcion == 6:
-            print("Programa finalizado.")
-            break
-        else:
-            print("Debe seleccionar una opción válida")
-
-    except ValueError:
-        print("Error: Debe ingresar un número entero válido para elegir una opción.")
-        break
+#     except ValueError:
+#         print("Error: Debe ingresar un número entero válido para elegir una opción.")
+#         break
 
