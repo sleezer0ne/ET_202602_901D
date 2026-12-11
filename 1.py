@@ -35,41 +35,50 @@ def leer_opcion():
         print("Error: Debe ingresar un número entero válido para elegir una opción.")
     else:
         return opcion
-    
-#for items key value
 
-debug = "electrica"
-for i in herramientas:
-    if i == debug:
-        print("hola")
+def buscar_codigo(diccionario, codigo):
+    existe = False
+    for i in diccionario:
+        if i == codigo:
+            existe = True
+    return existe
 
-def unidades_categoria(herramientas, bodega, categoria):
-    for i in herramientas:
-        if i == categoria:
-            print("hola")
+def actualizar_precio(bodega, codigo, nuevo_precio):
+    if buscar_codigo(bodega,codigo) == False:
+        return False
 
-# while True:
-#     mostrar_menu()
-#     opcion = leer_opcion()
-#     try:
-#         if opcion == 1:
-#             categoria = input("Ingrese la categoría: ")
-#             unidades_categoria(herramientas,bodega,categoria)
-#         elif opcion == 2:
-#             print("2")
-#         elif opcion == 3:
-#             print("3")
-#         elif opcion == 4:
-#             print("4")
-#         elif opcion == 5:
-#             print("5")
-#         elif opcion == 6:
-#             print("Programa finalizado.")
-#             break
-#         else:
-#             print("Debe seleccionar una opción válida")
+while True:
+    mostrar_menu()
+    opcion = leer_opcion()
+    try:
+        if opcion == 1:
+            categoria = input("Ingrese la categoría: ")
+        elif opcion == 2:
+            print("2")
+        elif opcion == 3:
+            while True:
+                codigo = input("Ingrese el código de la herramienta")
+                buscar_codigo(bodega,codigo)
+                precio = int(input("Ingrese el precio de la herramienta"))
+                actualizar_precio(bodega,codigo,precio)
+                opc3 = input("¿Desea actualizar otro precio (s/n)?")
+                if opc3 == "n":
+                    break
+                elif opc3 == "s":
+                    continue
+                else:
+                    print("debe ingresar una opción válida")
+        elif opcion == 4:
+            print("4")
+        elif opcion == 5:
+            print("5")
+        elif opcion == 6:
+            print("Programa finalizado.")
+            break
+        else:
+            print("Debe seleccionar una opción válida")
 
-#     except ValueError:
-#         print("Error: Debe ingresar un número entero válido para elegir una opción.")
-#         break
+    except ValueError:
+        print("Error: Debe ingresar un número entero válido para elegir una opción.")
+        break
 
